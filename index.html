@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>수인샘 국어실록</title>
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<script>const SITE='https://script.google.com/macros/s/AKfycbzKzrNNDrR-VIeNolKQnyKkQIaZFxSKEFAJJ90sOLLMVBBY6sbEWNjc4SlhAWyaoVvh/exec';// 아이콘·들어가기 단추(?go=1): 갤럭시·컴퓨터는 이 자리에 사이트를 띄우고(구글 띠 없음), 아이폰·아이패드는 확인될 때까지 구글 주소로 간다 — 확인되면 IOS 를 false 로
-const GO=/[?&]go=1/.test(location.search),IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+<script>const SITE='https://script.google.com/macros/s/AKfycbzKzrNNDrR-VIeNolKQnyKkQIaZFxSKEFAJJ90sOLLMVBBY6sbEWNjc4SlhAWyaoVvh/exec';// 아이콘·들어가기 단추(?go=1): 모든 기기에서 이 자리에 사이트를 띄운다(구글 띠 없음) — 문제가 생기면 IOS 에 기기 조건을 넣어 구글 주소로 돌린다
+const GO=/[?&]go=1/.test(location.search),IOS=false;
 if(GO&&IOS)location.replace(SITE);if(GO)document.documentElement.className='go';</script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="국어실록">
