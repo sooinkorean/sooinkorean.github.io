@@ -30,7 +30,14 @@ html.go,html.go body{height:100%;overflow:hidden}html.go main{display:none}#ap{d
 <ol id="oa" hidden><li><b>크롬</b>으로 이 페이지를 엽니다.</li><li>오른쪽 위 점 세 개를 누릅니다.</li><li><b>설치 및 바로가기 만들기</b>를 누릅니다. <span class="alt">휴대폰에 따라 「홈 화면에 추가」로 나옵니다.</span></li><li><b>바로가기 만들기</b>(크롬에서 바로가기 열기)를 누릅니다.</li><li>이름을 확인하고 <b>추가</b>를 누릅니다.</li></ol>
 <p class="note">다음부터는 홈 화면의 아이콘을 누르면 학습 사이트가 바로 열립니다.</p>
 </main><script>
-if(GO&&!IOS){const f=document.createElement('iframe');f.title='수인샘 국어실록';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; storage-access; web-share';f.allowFullscreen=true;f.src=SITE;document.getElementById('ap').append(f)}
+if(GO&&!IOS){const f=document.createElement('iframe');f.title='수인샘 국어실록';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; storage-access; web-share';f.allowFullscreen=true;
+// 로그인 기록 맡아 두기: 아이폰은 안에 띄운 사이트의 기록을 지우므로 이 페이지가 대신 보관한다. 이 페이지가 띄운 학습 사이트에게만 돌려준다
+const KS=['site:token','site:role','site:name','site:dev','site:theme','site:tab'];
+addEventListener('message',e=>{if(!/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin)||!e.data)return;
+let w=e.source,ok=false;for(let i=0;i<5&&w&&!ok;i++){ok=w===f.contentWindow;if(w===w.parent)break;w=w.parent}if(!ok)return;
+try{if(e.data.ks==='set'&&KS.includes(e.data.k)){if(typeof e.data.v==='string'&&e.data.v.length<500)localStorage.setItem(e.data.k,e.data.v);else localStorage.removeItem(e.data.k)}
+if(e.data.ks==='get'){const d={};KS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)d[k]=v});e.source.postMessage({ks:'val',d:d},e.origin)}}catch(x){}});
+f.src=SITE;document.getElementById('ap').append(f)}
 const $=i=>document.getElementById(i),A=/Android/i.test(navigator.userAgent);
 function sh(a){$('oa').hidden=!a;$('oi').hidden=a;$('ta').setAttribute('aria-pressed',a);$('ti').setAttribute('aria-pressed',!a)}
 $('ti').onclick=()=>sh(false);$('ta').onclick=()=>sh(true);sh(A);
